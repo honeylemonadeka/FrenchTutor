@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrenchTutor - French Exam</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        h1 {
+            color: #1a237e;
+            text-align: center;
+            margin-bottom: 5px;
+            font-size: 2.2em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        .exam-info {
+            background: #e8eaf6;
+            padding: 12px 18px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .exam-info span {
+            font-weight: 600;
+            color: #1a237e;
+        }
+        .question-block {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #1a237e;
+            transition: all 0.2s;
+        }
+        .question-block:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .question-number {
+            color: #1a237e;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+        .question-text {
+            font-size: 1.15em;
+            font-weight: 600;
+            color: #1a237e;
+            margin-bottom: 12px;
+        }
+        .options label {
+            display: block;
+            padding: 10px 15px;
+            margin: 6px 0;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .options label:hover {
+            border-color: #1a237e;
+            background: #e8eaf6;
+        }
+        .options input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.1);
+            cursor: pointer;
+        }
+        .name-input {
+            margin: 20px 0;
+            padding: 15px;
+            background: #e8eaf6;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .name-input label {
+            font-weight: 600;
+            color: #1a237e;
+        }
+        .name-input input {
+            padding: 8px 15px;
+            border: 2px solid #1a237e;
+            border-radius: 6px;
+            font-size: 1em;
+            flex: 1;
+            min-width: 150px;
+        }
+        .name-input input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.2);
+        }
+        .btn-submit {
+            background: #1a237e;
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+        .btn-submit:hover {
+            background: #0d1445;
+        }
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+        .btn-history {
+            display: inline-block;
+            margin-top: 15px;
+            color: #1a237e;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .btn-history:hover {
+            background: #e8eaf6;
+            text-decoration: none;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #999;
+            font-size: 0.9em;
+        }
+        .required-star {
+            color: #d32f2f;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.6em; }
+            .exam-info { flex-direction: column; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🇫🇷 FrenchTutor</h1>
+        <p class="subtitle">Test your French skills & get a personalized study plan</p>
+
+        <div class="exam-info">
+            <span>📝 10 Questions</span>
+            <span>⏱️ ~5 minutes</span>
+            <span>📚 Multiple Choice</span>
+        </div>
+
+        <form method="POST" action="/exam" id="examForm">
+            <div class="name-input">
+                <label for="user_name">👤 Your Name:</label>
+                <input type="text" id="user_name" name="user_name" placeholder="Enter your name (optional)" value="">
+            </div>
+
+            {% for q in questions %}
+            <div class="question-block" id="question-{{ loop.index0 }}">
+                <div class="question-number">Question {{ loop.index }} of {{ questions|length }}</div>
+                <div class="question-text">{{ q.question }}</div>
+                <div class="options">
+                    {% for opt in q.options %}
+                    <label>
+                        <input type="radio" name="q{{ loop.index0 }}" value="{{ loop.index0 }}" required>
+                        {{ opt }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="btn-submit">✅ Submit & Get Your Study Plan</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 10px;">
+            <a href="/history" class="btn-history">📊 View your past results</a>
+        </div>
+        <div class="footer">10 questions · Instant scoring · Personalized recommendations</div>
+    </div>
+
+    <script>
+        // Prevent accidental form submission on enter key
+        document.getElementById('examForm').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrenchTutor - Your Results</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        h1 { color: #1a237e; text-align: center; font-size: 2.2em; }
+        .score-section { text-align: center; padding: 25px 0; }
+        .score-circle {
+            display: inline-block;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            line-height: 130px;
+            font-size: 2.8em;
+            font-weight: 700;
+            color: white;
+            margin: 10px auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .level-badge {
+            display: inline-block;
+            padding: 10px 35px;
+            border-radius: 30px;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin: 10px 0 15px 0;
+            letter-spacing: 1px;
+        }
+        .level-beginner { background: #ff9800; color: white; }
+        .level-intermediate { background: #2196f3; color: white; }
+        .level-advanced { background: #4caf50; color: white; }
+        .message-box { padding: 15px; border-radius: 10px; margin: 15px 0; background: #f5f5f5; }
+        .message-box p { font-size: 1.1em; }
+        .weak-areas {
+            background: #fff3e0;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ff9800;
+        }
+        .weak-areas ul { list-style: none; padding: 0; margin-top: 8px; }
+        .weak-areas ul li { padding: 4px 0 4px 25px; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23ff9800" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>') left center no-repeat; background-size: 18px; }
+        .plan-section { margin: 25px 0; padding: 20px; background: #e8eaf6; border-radius: 10px; }
+        .plan-section h3 { color: #1a237e; margin-bottom: 12px; border-bottom: 2px solid #1a237e; padding-bottom: 8px; font-size: 1.3em; }
+        .plan-section h4 { color: #1a237e; margin-top: 18px; margin-bottom: 8px; font-size: 1.05em; }
+        .plan-section ul { list-style: none; padding: 0; }
+        .plan-section ul li { padding: 8px 0 8px 30px; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%231a237e" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>') left center no-repeat; background-size: 18px; margin-bottom: 2px; }
+        .personalized-note { background: #c5cae9; padding: 14px 20px; border-radius: 8px; font-weight: 600; margin: 15px 0; color: #1a237e; font-size: 1.05em; }
+        .btn-group { display: flex; gap: 15px; margin-top: 25px; flex-wrap: wrap; }
+        .btn { flex: 1; padding: 12px 20px; text-align: center; border-radius: 8px; text-decoration: none; font-weight: 600; min-width: 140px; transition: all 0.2s; border: none; cursor: pointer; font-size: 1em; }
+        .btn-primary { background: #1a237e; color: white; }
+        .btn-primary:hover { background: #0d1445; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(26, 35, 126, 0.3); }
+        .btn-secondary { background: #e0e0e0; color: #333; }
+        .btn-secondary:hover { background: #bdbdbd; transform: translateY(-2px); }
+        .footer { text-align: center; margin-top: 20px; color: #999; font-size: 0.9em; }
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            .score-circle { width: 100px; height: 100px; line-height: 100px; font-size: 2em; }
+            .level-badge { font-size: 1.1em; padding: 6px 20px; }
+            .btn { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🇫🇷 FrenchTutor</h1>
+        <div class="score-section">
+            {% if level == "Beginner" %}
+                {% set level_class = "level-beginner" %}
+                {% set bg_color = "#ff9800" %}
+            {% elif level == "Intermediate" %}
+                {% set level_class = "level-intermediate" %}
+                {% set bg_color = "#2196f3" %}
+            {% else %}
+                {% set level_class = "level-advanced" %}
+                {% set bg_color = "#4caf50" %}
+            {% endif %}
+            <div class="score-circle" style="background: {{ bg_color }};">{{ score }}/{{ total }}</div>
+            <div class="level-badge {{ level_class }}">{{ level }}</div>
+            <div class="message-box">
+                <p>
+                    👋 Bonjour, <strong>{{ user_name if user_name else 'apprenant' }}</strong>!
+                    {% if score >= 9 %}🌟 Excellent travail! Vous maîtrisez très bien le français!
+                    {% elif score >= 7 %}👍 Bien joué! Vous avez un bon niveau, continuez comme ça!
+                    {% elif score >= 4 %}📚 Bon début! Avec un peu de pratique, vous allez progresser rapidement!
+                    {% else %}💪 Ne vous inquiétez pas! Tout le monde commence quelque part. Suivez votre plan d'étude!
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+        {% if weak_areas %}
+        <div class="weak-areas">
+            <strong>📌 Areas to focus on:</strong>
+            <ul>{% for area in weak_areas %}<li>{{ area }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+        <div class="plan-section">
+            <h3>📚 Your Personalized Study Plan</h3>
+            {% if study_plan.personalized_note %}
+            <div class="personalized-note">{{ study_plan.personalized_note }}</div>
+            {% endif %}
+            <h4>📅 Daily Practice ({{ level }} level)</h4>
+            <ul>{% for task in study_plan.daily %}<li>{{ task }}</li>{% endfor %}</ul>
+            <h4>📖 Recommended Resources</h4>
+            <ul>{% for res in study_plan.resources %}<li>{{ res }}</li>{% endfor %}</ul>
+            <h4>📝 Grammar Topics to Review</h4>
+            <ul>{% for topic in study_plan.grammar_topics %}<li>{{ topic }}</li>{% endfor %}</ul>
+            <h4>📗 Vocabulary Lists</h4>
+            <ul>{% for vocab in study_plan.vocabulary_lists %}<li>{{ vocab }}</li>{% endfor %}</ul>
+        </div>
+        <div class="btn-group">
+            <a href="/" class="btn btn-primary">🔄 Retake Exam</a>
+            <a href="/history" class="btn btn-secondary">📊 View History</a>
+        </div>
+        <div class="footer">💾 Your result has been saved. Keep practicing!</div>
+    </div>
+</body>
+</html>
